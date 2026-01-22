@@ -16,6 +16,14 @@ NVSUG BoF @ HPC Asia
 
 ---
 
+<img src="./images/edf.png" class="h-100" alt="Alt text for the image">
+
+---
+
+<img src="./images/before-after.png" class="h-120" alt="Alt text for the image">
+
+---
+
 # What is Alps
 
 Big ol' Cray EX system
