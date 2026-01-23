@@ -8,3 +8,6 @@ dist
 .remote-assets
 .ropeproject
 components.d.ts
+
+# other presentations used as inspiration for this talk
+inputs
