@@ -2,7 +2,7 @@
 
 BoF title "How to keep up with AI's rapid transformation?"
 
-Themes
+## Themes
 
 Key differences between AI and HPC audiences:
 
