@@ -143,7 +143,7 @@ And we were not familiar with their needs:
 
 ::right::
 
-Significant time and resources were lost because of this "cold start"
+**Significant time and resources were lost because of this "cold start"**
 
 - small lacks of knowledge led to large delays and outages
 - inefficient implementations went straight into production at scale
@@ -152,8 +152,7 @@ Significant time and resources were lost because of this "cold start"
 
 - Weekly interactions with enginners on each side;
 - Help community to share on GitHub;
-
-Avoid fire fighting and focus on developing common solutions.
+- Focus on developing reusable solutions.
 
 ---
 
@@ -176,15 +175,15 @@ The system before Alps (Piz Daint) was very stable after 10 years of service.
 
 ---
 
-# LLM training throughput one month apart
-
-<img src="./images/before-after.png" class="h-100" align="center" alt="Alt text for the image">
-
----
-
 # LLM training progress on 512 nodes
 
 <img src="./images/llm-progress.png" class="h-70" alt="Alt text for the image">
+
+---
+
+# LLM training throughput one month apart
+
+<img src="./images/before-after.png" class="h-100" align="center" alt="Alt text for the image">
 
 ---
 
@@ -197,38 +196,7 @@ The system before Alps (Piz Daint) was very stable after 10 years of service.
 <br>
 
 ## Thank you
-## ... and good luck
 
 <br>
 <br>
 
----
-layout: two-cols
-layoutClass: gap-2
----
-
-# Example two columns
-
-Installed software is part of your environment.
-
-Linux/Unix best practice is to use **prefix-based installation**
-
-`make install` of SQLite3 configured with `--prefix=$SQLITE_ROOT` generates the following:
-```
-$SQLITE_PATH/bin/sqlite3
-$SQLITE_PATH/include/sqlite3.h
-$SQLITE_PATH/lib/libsqlite3.so
-$SQLITE_PATH/lib/libsqlite3.a
-$SQLITE_PATH/lib/pkgconfig/sqlite3.pc
-```
-
-**modify, add or delete a path, and runtime behavior can change.**
-
-::right::
-
-hello world
----
-
-<img src="./images/edf.png" class="h-100" alt="Alt text for the image">
-
----
