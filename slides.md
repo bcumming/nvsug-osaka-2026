@@ -15,97 +15,164 @@ bcumming.github.io/nvsug-osaka-2026
 How to keep up with AI's rapid transformation?: NVSUG BoF @ HPC Asia
 
 ---
-
-# What is Alps
-
-Big ol' Cray EX system
-
-* Installed in phases
-* Partitioned for different communities - key part of new architecture
-
+layout: two-cols
+layoutClass: gap-2
 ---
 
-# History Lesson
+# Alps
 
-Timeline for installation of Alps
+Alps is a HPE Cray EX system with ~4000 nodes:
 
-* procurement
-* installation
-* start LLM training runs
-* finish training runs
+* **H2 2020**: Decision to use NVIDIA Grace-Hopper (GH200)
+* **Q3 2023**: Cabinets installed
+* **H1 2024**: GH200 blades delivered and tested
+* **July 2024**: System was acceptance
 
+Use case-specific and tenant-specific clusters:
+
+* The priorit of AI changed 2020-2024;
+* The ML PLatform was a key platform in July 2024;
+* Training "Apertus" was the first major campain the GH200 nodes.
+
+<br>
+
+::right::
+
+<br>
+
+**CSCS had to integrate new hardware and a new community at the same time.**
+
+<br>
+
+<div class="flex justify-center">
+    <img src="./images/alps-blah.png" class="h-60" alt="alps on the floor">
+</div>
+
+---
+layout: two-cols-header
+layoutClass: gap-2
 ---
 
 # Stay up to date: system software
 
-GH200 introduced novel hardware features: Cache-coherent host-device memory spaces and ARM HPC CPU.
+**The Linux kernel and GPU drivers need to be up to date**:
+HPC system vendors are conservative with Linux and driver versioning and updates.
+SLES 15.5 uses a 3 year old kernel and provides NVIDIA driver over 1 year old.
 
-NVIDIA are iterating quickly on hardware and software
+::left::
 
-*The Linux kernel and GPU drivers need to be recent and updated regularly*
+**GH200 introduced novel hardware features**:
+
+- Cache-coherent host-device memory;
+- ARM HPC CPU;
+- GPU and CPU share the same power envelope.
+
+**NVIDIA are iterating quickly on hardware and software**
+
+- Drivers and libraries are not 100% cooked on release;
+- NVIDIA proactively helped identify issues.
+
+::right::
+
+
+Key issues we faced:
+
+- Memory pages stuck in HBM at the end of jobs:
+    - upgrade to 570 driver
+    - upgrade to latest grddrv 2.4.4
+- Fixed in 565 driver:
+    - NCCL performance variability
+    - CPU draws power from GPU
+- Fixed 2 years prior in the kernel:
+    - kernel panics cause 2 hour MTBF for 512 node training runs
 
 ---
-
-# Stay up to date: software stacks
-
-Software stacks are complex and update frequently:
-- AI software frameworks and models are evolving & releasing quickly
-- AI users lean on models and data sets much more heavily
-    - users will want to run models created yesterday... and two years ago
-
-The old approach of "build a new version of X every year" doesn't scale:
-
-- stacks too complicated for staff to maintain and update frequently
-- ... while maintaining backward compatibility
-
-*Containers are your friend*: NVIDIA release containers, use them and work with them
-
-- you don't have the resources to maintain them yourself
-- NVIDIA do - use their containers
-
-CE integrates with SLURM, supports parallel file systems, and allows us to maintain network stack compatibility.
-
-- Container engine handles hardware compatibility + ease of use + slurm
-
+layout: two-cols-header
+layoutClass: gap-2
 ---
 
-# Customer relations
+# Stay up to date: you don't own the software stack
 
-The AI community were not familiar with using HPC systems:
-- batch schedulers
-- parallel file systems
-- resource management
+**ML software stacks are complex**: Frameworks and models evolve and releasing quickly.
 
-And we were not familiar with their needs...
+::left::
 
-consequences:
+Users use more third-party models and data sets
+- Want to run models created yesterday... and two years ago.
+
+Traditional "install  a new version of X every year and support for system lifetime" doesn't scale:
+
+- Stacks are too complicated for staff to maintain and update frequently;
+- ... while maintaining backward compatibility.
+
+::right::
+
+**Containers are your friend**: NVIDIA release ML containers on NGC:
+
+- CSCS has limited staff to maintain software stacks;
+- Containers isolate old and new environments, maintaining backwards compatibility for longer.
+
+**Use a HPC container runtime**: CSCS provide our own "container engine":
+
+- First class, transparent, container integration;
+- SLURM and parallel file system support;
+- CSCS focus resources on hooks for network, NCCL and GPU driver support.
+
+---
+layout: two-cols-header
+layoutClass: gap-2
+---
+
+# The AI research community is relatively new to HPC
+
+The communities using HPC at scale have developed deep HPC knowledge and relationships with centers.
+
+::left::
+
+AI researches were not familiar with using HPC systems:
+
+- batch schedulers;
+- parallel file systems.
+
+And we were not familiar with their needs:
+
+- Software version churn;
+- NCCL tuning and best practices;
+- AI software best practies (e.g. tuning PyTorch).
+- Data sets.
+
+::right::
+
+Significant time and resources were lost because of this "cold start"
+
 - small lacks of knowledge led to large delays and outages
-- CSCS was not involved in development of code - problems went straight into production at scale
+- inefficient implementations went straight into production at scale
 
-Solution
-- Weekly interaction with enginners on each side
-- 
+**Develop close engineer-enginner interactions between community and staff**
 
-Work closely with engineer-engineer interactions
+- Weekly interactions with enginners on each side;
+- Help community to share on GitHub;
+
+Avoid fire fighting and focus on developing common solutions.
 
 ---
 
-# Fight fires
+# Accept and learn from failure (of GPUs)
 
 One day GPUs might be as reliable as CPUs, but that day won't be soon.
+- hardware failures and driver bugs will break runs constantly.
 
-Failure rates are high and getting higher - it isn't your fault.
+The system before Alps (Piz Daint) was very stable after 10 years of service.
 
-- Hardware failures and softare bugs in kernel and drivers will break runs constantly
+**Accept that there will be failures after the initial "breaking in" period:**
 
-Migigate and work around:
+- develop early warning systems that can be extended to catch new failure modes;
+- develop protocols for removing, fixing/replacing, validating then redeploying bad nodes;
 
-- develop early warning systems that can be extended to catch new failure modes
-- develop protocols for removing, fixing/replacing, validating then redeploying bad nodes
+**Communicate clearly with users about the reality of reliability at scale**
 
-And communicate clearly with users what to expect
-
-- work with users on checkpointing: load and save have to be fast
+- we had to help them tune their checkpointing for Lustre file systems.
+- in the future we will need to look at industry best practices for automated job restarting.
 
 ---
 
@@ -117,13 +184,7 @@ And communicate clearly with users what to expect
 
 # LLM training progress on 512 nodes
 
-Over time:
-- restarts less frequent
-- interruptions less frequent
-- progress constant
-
 <img src="./images/llm-progress.png" class="h-70" alt="Alt text for the image">
-
 
 ---
 
